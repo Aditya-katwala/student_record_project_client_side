@@ -1,0 +1,740 @@
+<html>
+    <head>
+        <title>Dynamic Student Record</title>
+        <style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#f5f8ff;
+        padding:20px;
+    }
+
+    form{
+        background:white;
+        padding:20px;
+        width:1000px;
+        margin:auto;
+        border-radius:10px;
+        box-shadow:0 0 10px gray;
+    }
+
+    label{
+    display:inline-block;
+    width:130px;
+}
+
+    input,select{
+        padding:6px;
+        border:1px solid gray;
+        border-radius:5px;
+    }
+
+    input[type=submit],
+    input[type=button]{
+        background:#007bff;
+        color:white;
+        border:none;
+        padding:8px 15px;
+        cursor:pointer;
+        border-radius:5px;
+    }
+
+    input[type=submit]:hover,
+    input[type=button]:hover{
+        background:#0056b3;
+    }
+
+    span{
+        color:red;
+        font-size:14px;
+        font-weight:bold;
+    }
+
+    #result{
+        font-weight:bold;
+        font-size:18px;
+        text-align:center;
+        margin-top:15px;
+    }
+
+    table{
+        width:100%;
+        margin-top:20px;
+        border-collapse:collapse;
+        background:white;
+    }
+
+    th{
+        background:#007bff;
+        color:white;
+        padding:10px;
+    }
+
+    td{
+        padding:10px;
+        text-align:center;
+    }
+
+    h3{
+        text-align:center;
+    }
+</style>
+        </style>
+    </head>
+    <body>
+        <form onsubmit="return AddStudent()">
+            <label for="txtSpid">SPID:</labrl>
+            <input type="text" id="txtSpid" placeholder="SP1001" oninput="checkSpid(this,document.getElementById('errSpid'))">
+            <span id="errSpid" style="color:red"></span><br><br>
+
+            <label for="txtRno">RollNo:</labrl>
+            <input type="text" id="txtRno" oninput="checkRno(this,document.getElementById('errRno'))">
+            <span id="errRno" style="color:red"></span><br><br>
+
+            <label for="txtName">Name:</labrl>
+            <input type="text" id="txtName" oninput="checkName(this,document.getElementById('errName'))">
+            <span id="errName" style="color:red"></span><br><br>
+
+            <label for="txtSem">Semester:</labrl>
+            <input type="text" id="txtSem" oninput="checkSem(this,document.getElementById('errSem'))">
+            <span id="errSem" style="color:red"></span><br><br>
+
+            <label for="div">Div:</labrl>
+            <select id="div" onchange="checkDiv(this,document.getElementById('errDiv'))">
+                <option>Select Div</option>
+                <option>A</option>
+                <option>B</option>
+                <option>C</option>
+            </select>
+            <span id="errDiv" style="color:red"></span><br><br>
+
+            <!-- <label for="date">DOB:</label>
+            <input type="date" id="date" oninput="checkDob(this,document.getElementById('errDob'))"></input>
+            <span id="errDob" style="color:red"></span><br><br> -->
+            
+            <label for="txtAge">Age:</labrl>
+            <input type="text" id="txtAge" oninput="checkAge(this,document.getElementById('errAge'))">
+            <span id="errAge" style="color:red"></span><br><br> 
+
+           <label for="gender">Gender:</label>
+            <input type="radio" name="gender" value="male"
+            oninput="checkGender(document.getElementsByName('gender'),document.getElementById('errGender'))">male
+
+            <input type="radio" name="gender" value="female"
+            oninput="checkGender(document.getElementsByName('gender'),document.getElementById('errGender'))">female
+            <span id="errGender" style="color:red"></span>
+            <br><br>
+
+            <label for="txtEmail">Email:</label>
+            <input type="text" id="txtEmail" placeholder="aditya@gmail.com" oninput="checkEmail(this,document.getElementById('errEmail'))">
+            <span id="errEmail" style="color:red"></span><br><br>
+
+            <label for="txtMo">Mobile:</label>
+            <input type="text" id="txtMo" placeholder="[6-9]..." oninput="checkMo(this,document.getElementById('errMo'))">
+            <span id="errMo" style="color:red"></span><br><br>
+
+            <label for="txtLinkedin">LinkedIn:</label>
+            <input type="text" id="txtLink" oninput="checkLink(this,document.getElementById('errLink'))">
+            <span id="errLink" style="color:red" ></span><br><br>
+
+            <label for="txtUsername">Usernamne:</label>
+            <input type="text" id="txtUsername" placeholder="user...." oninput="checkUsername(this,document.getElementById('errUsername'))">
+            <span id="errUsername" style="color:red"></span><br><br>
+
+            <label for="txtPassword">Password:</label>
+            <input type="password" id="txtPassword" placeholder="at least 6-character, 1-special char,1 digit" oninput="checkPassword(this,document.getElementById('errPassword'))">
+            <span id="errPassword" style="color:red"></span><br><br>
+
+            <label for="txtRepassword">Re-Password</label>
+            <input type="password" id="txtRepassword"
+            oninput="checkRepassword(this,document.getElementById('errRepassword'),document.getElementById('txtPassword'))">
+            <span id="errRepassword" style="color:red;"></span><br><br>
+
+            <label for="language">Laanguages:</label>
+            <input type="checkbox" name="language" id="clang" value="C"
+            oninput="checkSub(document.getElementsByName('language'),document.getElementById('errLanguage'))">C
+            <input type="checkbox" name="language" id="c++" value="C++"
+            oninput="checkSub(document.getElementsByName('language'),document.getElementById('errLanguage'))">C++
+            <input type="checkbox" name="language" id="js" value="JS"
+            oninput="checkSub(document.getElementsByName('language'),document.getElementById('errLanguage'))">JS
+            <span id="errLanguage" style="color:red;"></span><br><br>
+
+            <label for="country">country:</label>
+            <select id="country" oninput="checkCountry(this,document.getElementById('errCountry'))" onchange="loadState()">
+                <option>Select Country</option>
+                <option>India</option>
+                <option>UK</option>
+            </select>
+            <span id="errCountry" style="color:red"></span><br><br>
+
+            <label for="state">State:</label>
+            <select id="state" onchange="loadCity()" oninput="checkState(this,document.getElementById('errState'))">
+                <option>Select State</option>
+            </select>
+            <span id="errState" style="color:red"></span><br><br>
+
+            <label for="city">City:</label>
+            <select id="city" oninput="checkCity(this,document.getElementById('errCity'))">
+                <option>Select City</option>
+            </select>
+            <span id="errCity" style="color:red"></span><br><br> 
+
+
+            <input type="submit" value="Add Student">
+            <input type="button" value="Show" onclick="showRecords();">            
+        </form>
+        <script>
+        let students=[];
+        function addRecord(gender,language)
+        {
+            let gen=document.getElementsByName(gender);
+
+            for(var i=0;i<gen.length;i++)
+            {
+                if(gen[i].checked)
+                {
+                    gender=gen[i].value;
+                }
+            }
+
+            let langs=[];
+
+            for(var i=0;i<language.length;i++)
+            {
+                let l=document.getElementById(language[i]);
+                
+                if(l.checked)
+                {
+                    langs.push(l.value);
+                }
+            }
+
+            let student={
+                spid:document.getElementById("txtSpid").value,
+                rno:document.getElementById("txtRno").value,
+                name:document.getElementById("txtName").value,
+                sem:document.getElementById("txtSem").value,
+                div:document.getElementById("div").value,
+                age:document.getElementById("txtAge").value,
+                gender:gender,
+                email:document.getElementById("txtEmail").value,
+                mobile:document.getElementById("txtMo").value,
+                link:document.getElementById("txtLink").value,
+                user:document.getElementById("txtUsername").value,
+                //pass:document.getElementById("txtPassword").value,
+                //rpass:document.getElementById("txtRepassword").value,
+                lang:langs,
+                country:document.getElementById("country").value,
+                state:document.getElementById("state").value,
+                city:document.getElementById("city").value,
+            };
+            students.push(student);
+            console.log(students);
+
+        }
+        function showRecords()
+{
+    let table=document.getElementById("tbl");
+
+    table.innerHTML=
+    `<tr>
+    <th>SPID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Mobile</th>
+    <th>Languages</th>
+    <th>State</th>
+    <th>City</th>
+    <th>Action</th>
+    </tr>`;
+
+    for(let i=0;i<students.length;i++)
+    {
+        let row=table.insertRow();
+
+        row.insertCell(0).innerHTML=students[i].spid;
+        row.insertCell(1).innerHTML=students[i].name;
+        row.insertCell(2).innerHTML=students[i].email;
+        row.insertCell(3).innerHTML=students[i].mobile;
+        row.insertCell(4).innerHTML=students[i].lang;
+        row.insertCell(5).innerHTML=students[i].state;
+        row.insertCell(6).innerHTML=students[i].city;
+        row.insertCell(7).innerHTML=`<input type="button" value="Delete" onclick="removeStudent(${i})">`;
+    }
+}
+
+        function removeStudent(index)
+        {
+            students.splice(index,1);
+            showRecords();
+        }
+            function AddStudent()
+            {
+                let txtSpid=document.getElementById("txtSpid");
+                let errSpid=document.getElementById("errSpid");
+                let txtRno=document.getElementById("txtRno");
+                let errRno=document.getElementById("errRno");
+                let txtName=document.getElementById("txtName");
+                let errNaame=document.getElementById("errName");
+                let txtSem=document.getElementById("txtSem");
+                let errSem=document.getElementById("errSem");
+                let div=document.getElementById("div");
+                let errDiv=document.getElementById("errDiv");
+                let txtAge=document.getElementById("txtAge");
+                let errAge=document.getElementById("errAge");
+                let gender=document.getElementsByName("gender");
+                let errGender=document.getElementById("errGender");
+                let txtEmail=document.getElementById("txtEmail");
+                let errEmail=document.getElementById("errEmail");
+                let txtMo=document.getElementById("txtMo");
+                let errMo=document.getElementById("errMo");
+                let txtLink=document.getElementById("txtLink");
+                let errLink=document.getElementById("errLink");
+                let txtUsername=document.getElementById("txtUsername");
+                let errUsername=document.getElementById("errUsername");
+                let txtPassword=document.getElementById("txtPassword");
+                let errPassword=document.getElementById("errPassword");
+                let txtRepassword=document.getElementById("txtRepassword");
+                let errRepassword=document.getElementById("errRepassword");
+                let language=document.getElementsByName("language");
+                let errLanguage=document.getElementById("errLanguage");
+                let country=document.getElementById("country");
+                let errCountry=document.getElementById("errCountry");
+                let state=document.getElementById("state");
+                let errState=document.getElementById("errState");
+                let city=document.getElementById("city");
+                let errCity=document.getElementById("errCity");
+                // let date=document.getElementById("date");
+                // let errDob=document.getElementById("errDob");
+
+                let validity=true;
+
+                if(checkSpid(txtSpid,errSpid)==false)
+                {
+                    validity=false;
+                }
+                if(checkRno(txtRno,errRno)==false)
+                {
+                    validity=false;
+                }
+                if(checkName(txtName,errName)==false)
+                {
+                    validity=false;
+                }
+                if(checkSem(txtSem,errSem)==false)
+                {
+                    validity=false;
+                }
+                if(checkDiv(div,errDiv)==false)
+                {
+                    validity=false;
+                }
+                // if(checkDob(date,errDob)==false)
+                // {
+                //     validity=false;
+                // }
+                if(checkAge(txtAge,errAge)==false)
+                {
+                    validity=false;
+                }
+                if(checkGender(gender,errGender)==false)
+                {
+                    validity=false;
+                }
+                if(checkEmail(txtEmail,errEmail)==false)
+                {
+                    validity=false;
+                }
+                if(checkMo(txtMo,errMo)==false)
+                {
+                    validity=false;
+                }
+                if(checkLink(txtLink,errLink)==false)
+                {
+                    validity=false;
+                }
+                if(checkUsername(txtUsername,errUsername)==false)
+                {
+                    validity=false;
+                }
+                if(checkPassword(txtPassword,errPassword)==false)
+                {
+                    validity=false
+                }
+                if(checkRepassword(txtRepassword,errRepassword,txtPassword)==false)
+                {
+                    validity=false;
+                }
+                if(checkSub(language,errLanguage)==false)
+                {
+                    validity=false;
+                }
+                if(checkCountry(country,errCountry)==false)
+                {
+                    validity=false;
+                }
+                if(checkState(state,errState)==false)
+                {
+                    validity=false;
+                }
+                if(checkCity(city,errCity)==false)
+                {
+                    validity=false;
+                }
+                
+
+                if(validity==false)
+                {
+                    document.getElementById("result").style.color="red";
+                    document.getElementById("result").innerHTML="All fields are mendatory";
+                    return false;
+                }
+                else
+                {
+                    document.getElementById("result").style.color="green";
+                    document.getElementById("result").innerHTML="Form Submitted succesfully.";
+                    addRecord("gender",["clang","c++","js"]);
+                    return false;
+                }
+            }
+            function checkSpid(txt,err)
+            {
+                let spid=/^SP[0-9]{4}$/i;
+                if(txt.value=="")
+                {
+                    err.innerHTML="Enter SPID.";
+                    txt.focus();
+                    return false;
+                }
+                else if(!spid.test(txt.value))
+                {
+                    err.innerHTML="Enter Proper SPID.";
+                    txt.focus();
+                    return false;
+                }
+                err.innerHTML="";
+                return true;
+            }
+            function checkRno(txt,err)
+            {
+                if(txt.value=="")
+                {
+                    err.innerHTML="Enter roll number";
+                    txt.focus();
+                    return false;
+                }
+                else if(isNaN(txt.value))
+                {
+                    err.innerHTML="enter numeric value opnly.";
+                    txt.focus();
+                    return false;
+                }
+                err.innerHTML="";
+                return true;
+            }
+            function checkName(txt,err)
+            {
+                if(txt.value=="")
+                {
+                    err.innerHTML="enter name";
+                    txt.focus();
+                    return false;
+                }
+                err.innerHTML="";
+                return true;
+            }
+            function checkSem(txt,err)
+            {
+                if(txt.value=="")
+                {
+                    err.innerHTML="enter semester.";
+                    txt.focus();
+                    return false;
+                }
+                else if(isNaN(txt.value))
+                {
+                    err.innerHTML="enter only numeric value.";
+                    txt.focus();
+                    return false;
+                }
+                err.innerHTML="";
+                return true;
+            }
+            function checkDiv(div,err)
+            {
+                if(div.selectedIndex == 0)
+                {
+                    err.innerHTML="select division.";
+                    return false;
+                }
+                err.innerHTML="";
+                return true;
+            }
+            // function checkDob(date,err)
+            // {
+            //     let d= new Date();
+            //     if(date.value==null)
+            //     {
+            //         err.innerHTML="enter date of birth.";
+            //         return false;
+            //     }
+            //     else if(date.value > d.value)
+            //     {
+            //         err.innerHTML="future date are now allowed.";
+            //         return false;
+            //     }
+            //     err.innerHTML="";
+            //     return true;
+            // }
+            function checkAge(txt,err)
+            {
+                if(txt.value=="")
+                {
+                    err.innerHTML="enter yoyr age";
+                    txt.focus();
+                    return false;
+                }
+                else if(isNaN(txt.value))
+                {1
+                    err.innerHTML="enter only numeric value.";
+                    txt.focus();
+                    return false;
+                }
+                err.innerHTML="";
+                return true;
+            }
+            function checkGender(gender, err) 
+            {
+                let check=false;
+                for(let i=0; i<gender.length; i++) 
+                {
+                    if(gender[i].checked) 
+                        check=true;
+                }
+                if(check==false)
+                {
+                    err.innerHTML="select any gender";
+                    return false;
+                }
+                err.innerHTML="";
+                return true;
+            }
+            function checkEmail(txt,err)
+            {
+                //let email=/^[a-z0-9]@[a-z]\.[a-z]\.[a-z]{2}$/;
+                let email=/^[a-z0-9]+@[a-z]+\.[a-z]{2,}$/;
+                if(txt.value=="")
+                {
+                    err.innerHTML="enter gmail.";
+                    txt.focus();
+                    return false;
+                }
+                else if(!email.test(txt.value))
+                {
+                    err.innerHTML="enter proper email";
+                    txt.focus();
+                    return false;
+                }
+                err.innerHTML="";
+                return true;
+            }
+            function checkMo(txt,err)
+            {
+                let mo=/^[6-9]{3}[0-9]{7}$/;
+                if(txt.value=="")
+                {
+                    err.innerHTML="enter mobilenumber";
+                    txt.focus();
+                    return false;
+                }
+                if(isNaN(txt.value))
+                {
+                    err.innerHTML="only number are required."
+                    txt.focus();
+                    return false;
+                }
+                else if(!mo.test(txt.value))
+                {
+                    err.innerHTML="enter proper mo no.";
+                    txt.focus();
+                    return false;
+                }
+                err.innerHTML="";
+                return true;
+            }
+            function checkLink(txt,err)
+            {
+                let link=/^https?:\/\/(www\.)?linkedin\.com\/in\/[a-zA-Z0-9-]{3,30}\/?$/;
+                if(txt.value=="")
+                {
+                    err.innerHTML="enter linkedin profile link.";
+                    txt.focus();
+                    return false;
+                }
+                else if(!link.test(txt.value))
+                {
+                    err.innerHTML="enter proper link.";
+                    txt.focus();
+                    return false;
+                }
+                err.innerHTML="";
+                return true;
+            }
+            function checkUsername(txt,err)
+            {
+                let user = /^user[a-zA-Z0-9]+$/;
+                if(txt.value=="")
+                {
+                    err.innerHTML="enter user name";
+                    txt.focus();
+                    return false;
+                }
+                else if(!user.test(txt.value))
+                {
+                    err.innerHTML="enter proper user name";
+                    txt.focus();
+                    return false;
+                }
+                err.innerHTML="";
+                return true;
+            }
+            function checkPassword(txt,err)
+            {
+                let pass=/^(?=.*[0-9])(?=.*[!@#$%]).{6,}$/;
+                if(txt.value=="")
+                {
+                    err.innerHTML="enter proper password";
+                    txt.focus();
+                    return false;
+                }
+                else if(!pass.test(txt.value))
+                {
+                    err.innerHTML="enter proper password";
+                    txt.focus();
+                    return false;
+                }
+                err.innerHTML="";
+                return true;
+            }
+            function checkRepassword(txt,err,txt1)
+            {
+                if(txt.value=="")
+                {
+                    err.innerHTML="enter re-password password";
+                    txt.focus();
+                    return false;
+                }
+                else if(txt.value!=txt1.value)
+                {
+                    err.innerHTML="enter proper password";
+                    txt.focus();
+                    return false;
+                }
+                err.innerHTML="";
+                return true;
+            }
+            function checkSub(language,err)
+            {
+                let check=false;
+                for(let i=0;i<language.length;i++)
+                {
+                    if(language[i].checked)
+                    {
+                        check=true;
+                    }
+                }
+                if(check==false)
+                {
+                    err.innerHTML="select any subject";
+                    return false;
+                }
+                err.innerHTML="";
+                return true;
+            }
+            function checkCountry(country,err)
+            {
+                if(country.selectedIndex==0)
+                {
+                    err.innerHTML="select country.";
+                    return false;
+                }
+                err.innerHTML="";
+                return true;
+            }
+            function checkState(state,err)
+            {
+                if(state.selectedIndex==0)
+                {
+                    err.innerHTML="select State";
+                    return false;
+                }
+                err.innerHTML="";
+                return true;
+            }
+            function checkCity(city,err)
+            {
+                if(city.selectedIndex==0)
+                {
+                    err.innerHTML="select City";
+                    return false;
+                }
+                err.innerHTML="";
+                return true;
+            }
+            function loadState()
+            {
+                let country=document.getElementById("country").value;
+                let state=document.getElementById("state");
+
+                let arr=[];
+
+                if(country=="India")
+                {
+                    arr=["Gujarat","Maharastra"];
+                }
+                if(country=="UK")
+                {
+                    arr=["England","Scotland"];
+                }
+                state.innerHTML="<option>Select State</option>";
+                for(let i=0;i<arr.length;i++)
+                {
+                    state.innerHTML=state.innerHTML+"<option>"+arr[i]+"</option>";
+                }
+            }
+            function loadCity()
+            {
+                let state=document.getElementById("state").value;
+                let city=document.getElementById("city");
+
+                let arr=[];
+
+                if(state=="Gujarat")
+                {
+                    arr=["Surat","Ahemdabad"];
+                }
+                if(state=="Maharastra")
+                {
+                    arr=["Pune","Mumbai"];
+                }
+                if(state=="England")
+                {
+                    arr=["london","Munchester"];
+                }
+                if(state=="Scotland")
+                {
+                    arr=["Edinburgh","Glasgow"];
+                }
+                city.innerHTML="<option>Select City</option>";
+
+                for(let i=0;i<arr.length;i++)
+                {
+                    city.innerHTML=city.innerHTML+"<option>"+arr[i]+"</option>";
+                }
+            }
+        </script>
+        <div id="result"></div>
+        <h3>Student Record></h3>
+        <table border="1" id="tbl">
+        </table>
+    </body>
+</html> 
